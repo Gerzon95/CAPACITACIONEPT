@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Asistencia - Fe y Alegría N°29</title>
+    
+    <style>
+        /* --- ESTILOS CSS PARA CELULAR --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* Elimina el recuadro naranja/azul feo al tocar la pantalla en Android y iPhone */
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        body {
+            background-color: #0f2042; /* Azul marino de fondo */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px; /* Margen para pantallas pequeñas */
+            font-family: sans-serif;
+        }
+
+        /* Contenedor flexible que se adapta al tamaño del teléfono */
+        .celular-container {
+            position: relative;
+            width: 100%;
+            max-width: 430px; /* Ancho máximo ideal para pantallas móviles */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* La imagen se ajusta al 100% del ancho disponible */
+        .afiche-imagen {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Zona interactiva invisible calibrada sobre el botón "ASISTENCIA" */
+        .zona-touch {
+            position: absolute;
+            bottom: 6.2%;   /* Distancia desde abajo */
+            left: 15.5%;    /* Distancia desde la izquierda */
+            width: 69%;     /* Ancho del botón */
+            height: 11.5%;  /* Alto del botón */
+            
+            background: transparent;
+            border: none;
+            border-radius: 35px; /* Bordes redondeados táctiles */
+            cursor: pointer;
+            outline: none;
+            
+            /* Transición para la respuesta al toque */
+            transition: background-color 0.1s ease;
+        }
+
+        /* Efecto visual cuando el maestro presiona la zona con el dedo */
+        .zona-touch:active {
+            background-color: rgba(255, 255, 255, 0.25); /* Destello blanco sutil */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="celular-container">
+        <img src="original.jpg" alt="Afiche Fe y Alegría" class="afiche-imagen">
+        
+        <button id="btnAsistencia" class="zona-touch" title="Registrar Asistencia"></button>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const boton = document.getElementById("btnAsistencia");
+
+            // ⚠️ REEMPLAZA ESTE LINK POR EL DE TU GOOGLE FORMS REAL ⚠️
+            const urlFormulario = "https://forms.gle/sKb6AsnbKk3bj5uaA";
+
+            boton.addEventListener("click", function(e) {
+                e.preventDefault(); // Evita comportamientos raros en navegadores móviles
+                
+                if (urlFormulario !== "TU_ENLACE_DE_GOOGLE_FORMS_AQUI") {
+                    window.location.href = urlFormulario;
+                } else {
+                    alert("¡Código listo! Pero recuerda cambiar 'TU_ENLACE_DE_GOOGLE_FORMS_AQUI' dentro del código por tu enlace real.");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
